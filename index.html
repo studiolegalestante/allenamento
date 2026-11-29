@@ -101,7 +101,7 @@ footer{font-size:13px;color:var(--muted)}
 .exd{background:var(--bg);border-radius:8px;padding:8px 10px;display:flex;flex-direction:column;gap:4px}
 .exd summary{font-size:14px;color:var(--k);min-height:24px}
 .btns{display:flex;flex-direction:column;gap:6px;align-items:flex-end;flex:none}
-.vid.tmr{background:transparent;cursor:pointer;font-family:var(--body)}.repsline{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:4px}.repsline .reps{margin-top:0}.vid.tmrbig{font-size:22px;padding:8px 16px;min-height:48px;gap:8px;background:var(--k);color:#fff}.vid.tmrbig svg{width:22px;height:22px}
+.vid.tmr{background:transparent;cursor:pointer;font-family:var(--body)}.repsline{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:4px}.repsline .reps{margin-top:0}.withT{gap:6px}.withT .set,.withT .sc input.w{width:52px;min-width:52px;box-sizing:border-box}.tbox{width:52px;box-sizing:border-box;min-height:58px;border-radius:10px;border:2px solid var(--k);background:var(--k);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;font:700 15px var(--body);padding:0}.tbox svg{width:18px;height:18px}.tedit{width:52px;box-sizing:border-box;min-height:40px;border:2px dashed var(--k);border-radius:8px;background:transparent;color:var(--k);font:700 18px var(--body);cursor:pointer}
 .timer.work{background:var(--k,#1f5fa8)}
 .timer.work{background:#13756b;color:#fff}
 .timer.work button{background:#fff;color:#13756b}
@@ -287,7 +287,7 @@ function applyStatic(){const L=t();document.documentElement.lang=lang;document.g
  document.querySelectorAll('.mbtn').forEach(b=>{b.textContent=SH[b.dataset.mode];b.title=L[b.dataset.mode];b.setAttribute('aria-label',L[b.dataset.mode])});
  document.getElementById('warm').innerHTML='<h2>'+L.warmT+'</h2><p>'+L.warmS+'</p>'+({A:[0,1,3,2],B:[0,4,7,2],C:[0,4,5,6],D:[1,2]}[cur.day]||[0,1,2,3]).map(i=>[L.warm[i],i]).map(([[txt,links],i])=>'<div class="wrow"><div class="wtxt">'+txt+'</div><div class="wlinks">'+(i===0?'<button type="button" class="vid tmr" data-sec="600" data-sides="0" data-name="'+L.warmT.split(' ·')[0]+'">'+clockIcon+'10\'</button>':'')+links.map(([lab,q])=>'<a class="vid" href="'+Q(q)+'" target="_blank" rel="noopener">'+vidIcon+lab+'</a>').join('')+'</div></div>').join('')+'<div class="wrow"><div class="wtxt" style="color:var(--muted);font-weight:500">'+L.cool+'</div></div>';
  document.getElementById('reset').textContent=L.reset;document.getElementById('logT').textContent=L.logT;document.getElementById('stop').innerHTML=L.stop;
- document.getElementById('rulesT').textContent=L.rulesT;document.getElementById('rules').innerHTML=L.rules.map(r=>'<li>'+r+'</li>').join('');document.getElementById('foot').textContent=L.footer+' · v49 (29/11)';
+ document.getElementById('rulesT').textContent=L.rulesT;document.getElementById('rules').innerHTML=L.rules.map(r=>'<li>'+r+'</li>').join('');document.getElementById('foot').textContent=L.footer+' · v50 (29/11)';
  document.getElementById('skip').textContent=L.end;document.getElementById('snd').setAttribute('aria-label',L.snd);
  document.querySelectorAll('.lbtn').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===lang?'true':'false'))}
 // Regolazioni delle macchine (posizione delle manopole), salvate per esercizio
@@ -319,11 +319,11 @@ function render(){const L=t();applyStatic();
   const id=exId(day,i,slug,slug0);const n=setsFor(reps,day,isAbs,ov);
   const card=document.createElement('article');card.className='ex';card.style.setProperty('--k',COLORS[day]);
   let reps2=repsT(reps);if(/^\d×/.test(reps))reps2=reps2.replace(/^\d/,String(n));
-  const nm2=name.match(/^(.*?)\s*\((Matrix [^)]*)\)$/);let h='<div class="exhead"><div class="exname">'+(core?'<div class="tag">'+core+'</div>':'')+(nm2?nm2[1]+'<div class="model">'+nm2[2]+'</div>':name)+'<div class="repsline"><button type="button" class="reps repsb'+(store.get('sr',{})[(day==='D'?'':P())+slug]?' mod':'')+'" data-slug="'+slug+'" data-n="'+n+'" data-rest="'+(((store.get('sr',{})[(day==='D'?'':P())+slug]||{}).rest)||(day==='D'?30:75))+'" data-r="'+(reps.includes('×')?reps.split('×')[1]:reps).replace('/L',lang==='en'?'/side':'/lato').replace(/"/g,'&quot;')+'" aria-label="'+(lang==='en'?'Edit sets and reps':'Modifica serie e ripetizioni')+'">'+reps2+'<span class="ed">✎</span></button>'+(durOf(reps)?'<button type="button" class="vid tmr tmrbig" data-sec="'+durOf(reps).sec+'" data-sides="'+(durOf(reps).sides?1:0)+'" data-name="'+name.replace(/"/g,'&quot;')+'">'+clockIcon+durOf(reps).label+'</button>':'')+'</div></div><div class="btns">'+(q&&q.it?q[lang]:[[L.video,q]]).map(([lb,u])=>'<a class="vid" href="'+Q(u)+'" target="_blank" rel="noopener">'+vidIcon+lb+'</a>').join('')+'</div></div><div class="srbox" hidden></div><p class="how">'+how+'</p>'+(ALT[slug]&&!alts.length?'<p class="alt"><b>'+(lang==='en'?'Alternatives':'Alternative')+':</b> '+ALT[slug][lang]+'</p>':'');
+  const nm2=name.match(/^(.*?)\s*\((Matrix [^)]*)\)$/);let h='<div class="exhead"><div class="exname">'+(core?'<div class="tag">'+core+'</div>':'')+(nm2?nm2[1]+'<div class="model">'+nm2[2]+'</div>':name)+'<div class="repsline"><button type="button" class="reps repsb'+(store.get('sr',{})[(day==='D'?'':P())+slug]?' mod':'')+'" data-slug="'+slug+'" data-n="'+n+'" data-rest="'+(((store.get('sr',{})[(day==='D'?'':P())+slug]||{}).rest)||(day==='D'?30:75))+'" data-r="'+(reps.includes('×')?reps.split('×')[1]:reps).replace('/L',lang==='en'?'/side':'/lato').replace(/"/g,'&quot;')+'" aria-label="'+(lang==='en'?'Edit sets and reps':'Modifica serie e ripetizioni')+'">'+reps2+'<span class="ed">✎</span></button></div></div><div class="btns">'+(q&&q.it?q[lang]:[[L.video,q]]).map(([lb,u])=>'<a class="vid" href="'+Q(u)+'" target="_blank" rel="noopener">'+vidIcon+lb+'</a>').join('')+'</div></div><div class="srbox" hidden></div><p class="how">'+how+'</p>'+(ALT[slug]&&!alts.length?'<p class="alt"><b>'+(lang==='en'?'Alternatives':'Alternative')+':</b> '+ALT[slug][lang]+'</p>':'');
   if(MACH.includes(slug))h+=regsHTML(slug);
   h+='<div class="musline">'+mus.split(/,\s*/).map((m,mi)=>{const rs=regsOfStr(m);const pr=(PRIM[slug]||[0]).includes(mi);const nm=(x=>x.charAt(0).toUpperCase()+x.slice(1))(m.replace(/[()]/g,''));return '<button type="button" class="mchip'+(pr?' pri':'')+'" data-rs="'+rs.join(',')+'" data-nm="'+nm.replace(/"/g,'&quot;')+'" aria-pressed="false"'+(rs.length?'':' disabled')+'>'+nm+'</button>'}).join('')+(regsOf(slug).length?'<button type="button" class="bodyb" data-slug="'+slug+'" aria-pressed="false">'+MT[lang].onBody+'</button>':'')+'</div><div class="cmap" hidden></div>';
   h+='<details class="exd"><summary>'+L.howto+'</summary><p class="desc">'+desc+'</p></details>';
-  h+='<div class="row" role="group" aria-label="'+L.setsDone+'">';
+  h+='<div class="row withT" role="group" aria-label="'+L.setsDone+'">';
   const ds=done[id]||[];
   const weighted=kg&&kg.some(x=>x!==CL);
   const sug0=kg?kg[info.week-1]:null;const sn=sug0&&/^\d+([.,]\d+)?$/.test(sug0)?conv(num(sug0),'kg'):null;const ramp=pmode==='up'&&sn&&n===4&&day!=='D';
@@ -335,6 +335,8 @@ function render(){const L=t();applyStatic();
    if(weighted)h+='<input class="w" maxlength="5" id="kg-'+id+'-'+s+'" inputmode="decimal" data-id="'+id+'" data-s="'+s+'" value="'+lv(s)+'" placeholder="'+(sn?sw(s):unit)+'" aria-label="'+L.setW+' '+(s+1)+' ('+unit+')">';
    h+='</div>';
   }
+  {const du=durOf(reps),rv=((store.get('sr',{})[(day==='D'?'':P())+slug]||{}).rest)||(day==='D'?30:75),nmq=name.replace(/"/g,'&quot;');
+   h+='<div class="sc tc">'+(du?'<button type="button" class="tbox tmr" data-sec="'+du.sec+'" data-sides="'+(du.sides?1:0)+'" data-name="'+nmq+'" aria-label="Timer">'+clockIcon+'<span>'+du.label+'</span></button>':'<button type="button" class="tbox rtm" data-sec="'+rv+'" data-name="'+nmq+'" aria-label="'+L.rest+'">'+clockIcon+'<span>'+rv+'"</span></button>')+'<button type="button" class="tedit" aria-label="'+(lang==='en'?'Edit':'Modifica')+'">✎</button></div>';}
   h+='</div>';
   card.dataset.name=name;card.dataset.rest=((store.get('sr',{})[(day==='D'?'':P())+slug]||{}).rest)||'';
   if(weighted){
@@ -581,5 +583,10 @@ document.addEventListener('click',ev=>{
  else if(ev.target.closest('.srs')){const r=box.querySelector('.srr').value.trim().replace(/\/(lato|side)/,'/L').replace(/[″“”]/g,'"');
   all[key]={s:+nEl.textContent,r:r||undefined,rest:+box.querySelector('.rrn').dataset.v};store.set('sr',all);render()}
 });
+</script>
+<script>
+/* v50: riquadro timer accanto all'ultima serie: recupero (rtm) o esercizio a tempo (tmr, gestito sopra); ✎ apre la modifica */
+document.addEventListener('click',ev=>{const r=ev.target.closest('.rtm');if(r){startTimer(+r.dataset.sec,r.dataset.name);return}
+ const e=ev.target.closest('.tedit');if(e){const c=e.closest('.ex');const b=c.querySelector('.repsb');const box=c.querySelector('.srbox');if(box.hidden)b.click();box.scrollIntoView({behavior:'smooth',block:'center'})}});
 </script>
 </body></html>
