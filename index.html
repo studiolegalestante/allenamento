@@ -286,7 +286,7 @@ function applyStatic(){const L=t();document.documentElement.lang=lang;document.g
  document.querySelectorAll('.mbtn').forEach(b=>{b.textContent=SH[b.dataset.mode];b.title=L[b.dataset.mode];b.setAttribute('aria-label',L[b.dataset.mode])});
  document.getElementById('warm').innerHTML='<h2>'+L.warmT+'</h2><p>'+L.warmS+'</p>'+({A:[0,1,3,2],B:[0,4,7,2],C:[0,4,5,6],D:[1,2]}[cur.day]||[0,1,2,3]).map(i=>[L.warm[i],i]).map(([[txt,links],i])=>'<div class="wrow"><div class="wtxt">'+txt+'</div><div class="wlinks">'+(i===0?'<button type="button" class="vid tmr" data-sec="600" data-sides="0" data-name="'+L.warmT.split(' ·')[0]+'">'+clockIcon+'10\'</button>':'')+links.map(([lab,q])=>'<a class="vid" href="'+Q(q)+'" target="_blank" rel="noopener">'+vidIcon+lab+'</a>').join('')+'</div></div>').join('')+'<div class="wrow"><div class="wtxt" style="color:var(--muted);font-weight:500">'+L.cool+'</div></div>';
  document.getElementById('reset').textContent=L.reset;document.getElementById('logT').textContent=L.logT;document.getElementById('stop').innerHTML=L.stop;
- document.getElementById('rulesT').textContent=L.rulesT;document.getElementById('rules').innerHTML=L.rules.map(r=>'<li>'+r+'</li>').join('');document.getElementById('foot').textContent=L.footer+' · v45 (29/11)';
+ document.getElementById('rulesT').textContent=L.rulesT;document.getElementById('rules').innerHTML=L.rules.map(r=>'<li>'+r+'</li>').join('');document.getElementById('foot').textContent=L.footer+' · v46 (29/11)';
  document.getElementById('skip').textContent=L.end;document.getElementById('snd').setAttribute('aria-label',L.snd);
  document.querySelectorAll('.lbtn').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===lang?'true':'false'))}
 // Regolazioni delle macchine (posizione delle manopole), salvate per esercizio
@@ -447,11 +447,11 @@ en:{title:'Muscle map',sub:'Muscles trained today are coloured: solid = main mus
 const REG={pett:['Pettorale','Pectorals'],deltA:['Deltoide anteriore','Front deltoid'],deltL:['Deltoide laterale','Lateral deltoid'],deltP:['Deltoide posteriore','Rear deltoid'],
 bic:['Bicipite e brachiale','Biceps & brachialis'],tric:['Tricipite','Triceps'],avam:['Avambraccio','Forearm'],abs:['Retto addominale','Rectus abdominis'],tra:['Trasverso dell\'addome (profondo, a fascia)','Transversus abdominis (deep, belt-like)'],obl:['Obliqui','Obliques'],dent:['Dentato anteriore','Serratus anterior'],
 trap:['Trapezio','Trapezius'],romb:['Romboidi','Rhomboids'],cuff:['Cuffia dei rotatori','Rotator cuff'],lat:['Gran dorsale','Latissimus dorsi'],lomb:['Erettori spinali e lombari','Spinal erectors & lower back'],
-glut:['Grande gluteo','Gluteus maximus'],glmed:['Medio gluteo e rotatori anca','Gluteus medius & hip rotators'],flex:["Flessori dell'anca (ileopsoas)",'Hip flexors (iliopsoas)'],quad:['Quadricipite','Quadriceps'],fem:['Femorali','Hamstrings'],polp:['Polpaccio','Calves']};
+glut:['Grande gluteo','Gluteus maximus'],glmed:['Medio gluteo','Gluteus medius'],rot:["Rotatori dell'anca (profondi)",'Hip rotators (deep)'],addu:['Adduttori','Adductors'],flex:["Flessori dell'anca (ileopsoas)",'Hip flexors (iliopsoas)'],quad:['Quadricipite','Quadriceps'],fem:['Femorali','Hamstrings'],polp:['Polpaccio','Calves']};
 const KW=[[/deltoide anteriore|front deltoid/,['deltA']],[/deltoide laterale|lateral deltoid/,['deltL']],[/deltoide posteriore|rear deltoid/,['deltP']],[/^deltoid|^spall|^shoulder/,['deltA','deltL','deltP']],
 [/pettoral|pectoral/,['pett']],[/bicip|bicep|brachial/,['bic']],[/tricip|tricep/,['tric']],[/avambracc|forearm/,['avam']],[/obliq/,['obl']],[/dentato|serratus/,['dent']],
 [/retto femorale|rectus femoris|ileopsoas|iliopsoas|flessori|hip flexor/,['flex']],[/trasvers|transvers|profond|deep core/,['tra']],[/retto addom|rectus abd|^addom|^abs|^core/,['abs']],[/trapezio superiore|upper trapez/,['trap']],[/trapez/,['trap']],[/romboid|rhomboid/,['romb']],[/cuffia|rotator cuff/,['cuff']],
-[/dorsale|latissimus/,['lat']],[/erettori|erector|lomb|lumbor|colonna|spine/,['lomb']],[/grande gluteo|gluteus maximus|^glute[io]/,['glut']],[/medio gluteo|gluteus medius|piriform|rotatori dell'anca|hip rotator/,['glmed']],
+[/dorsale|latissimus/,['lat']],[/erettori|erector|lomb|lumbor|colonna|spine/,['lomb']],[/grande gluteo|gluteus maximus|^glute[io]/,['glut']],[/medio gluteo|gluteus medius/,['glmed']],[/piriform|rotatori dell'anca|rotatori anca|hip rotator/,['rot']],[/addutt|adductor/,['addu']],
 [/quadric|quadricep/,['quad']],[/femoral|hamstring/,['fem']],[/^gambe|^legs/,['quad','fem','glut']],[/polpacc|calves|calf|soleo|soleus|gastrocn/,['polp']]];
 function regsOfStr(m){const x=m.toLowerCase().trim();for(const [re,rs] of KW){if(re.test(x))return rs}return []}
 const PRIM={plank_lat2:[0,1],reardelt:[0],foam_t:[0],foam:[0],panca_incl:[0],chest_press:[0],shoulder_m:[0],pushdown:[0],pulley:[0,1],facepull:[0],legpress:[0,1],legext1:[0],legcurl1:[0],goblet:[0,1],polp_lp:[0],panca:[0],croci:[0],spinte:[0],spinte_muro:[0],laterali:[0],squeeze:[0],kickback:[0],kickback_cavo:[0],deadbug:[0,1],plank:[0,1],plank_lat:[0,1],mcgill:[0],rematore:[0,1],lat:[0],rem_prono:[0,1],pullover:[0,1],post_incl:[0],post_prono:[0],yraise:[0],curl:[0,1],curl_panca:[0,1],ponte:[0],ponte_man:[0],ponte1:[0],birddog:[0,1],boxsquat:[0,1],stepup:[0,1],legext:[0,1],affondi:[0,1],clam:[0],polpacci:[0,1],cardio:[0],catcamel:[0,1],st_anca:[0],st_gluteo:[0],st_petto:[0]};
@@ -477,6 +477,7 @@ function svgFig(side){const sym=(d)=>d+'<g transform="translate(200,0) scale(-1,
   m+=r('tra','<rect x="78" y="168" width="44" height="18" rx="9" stroke-dasharray="3 2"/>');
   m+=sym(r('flex','<path d="M86 198 L97 214 L94 226 L84 214 Z"/>'));
   m+=sym(r('quad','<ellipse cx="82" cy="266" rx="14" ry="38"/>'));
+  m+=sym(r('addu','<path d="M97 230 C92 240 90 262 93 288 L98 286 C99 266 99 246 99 232 Z"/>'));
   m+=sym(r('polp','<ellipse cx="78" cy="336" rx="5" ry="22"/>'));
  }else{
   m+=r('trap','<path d="M100 46 L72 62 L88 70 L100 132 L112 70 L128 62 Z"/>');
@@ -489,6 +490,7 @@ function svgFig(side){const sym=(d)=>d+'<g transform="translate(200,0) scale(-1,
   m+=sym(r('lomb','<rect x="90" y="138" width="8" height="64" rx="4"/>'));
   m+=sym(r('glmed','<ellipse cx="77" cy="210" rx="9" ry="9"/>'));
   m+=sym(r('glut','<ellipse cx="88" cy="226" rx="13" ry="15"/>'));
+  m+=sym(r('rot','<path d="M97 220 L75 226 L75 232 L97 227 Z" stroke-dasharray="3 2"/>'));
   m+=sym(r('fem','<ellipse cx="84" cy="276" rx="13" ry="32"/>'));
   m+=sym(r('polp','<ellipse cx="83" cy="336" rx="10" ry="24"/>'));
  }
