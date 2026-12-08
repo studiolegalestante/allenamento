@@ -365,10 +365,8 @@ document.getElementById('list').addEventListener('input',ev=>{const inp=ev.targe
 document.getElementById('list').addEventListener('change',ev=>{const inp=ev.target.closest('input.w');if(!inp)return;const kgs=store.get('kg',{});const id=inp.dataset.id;
  const card=inp.closest('.ex');const vals=[...card.querySelectorAll('input.w')].map(i=>i.value.trim().replace(',','.'));
  if(vals.some(Boolean)){const prev=kgs[id]||{};const same=prev.u===unit||!prev.u;kgs[id]={sets:vals.map((v,s)=>v||(same&&prev.sets?prev.sets[s]:'')||''),u:unit,d:todayKey}}else delete kgs[id];store.set('kg',kgs);logSession()});
-function logSession(){const day=cur.day;const done=store.get('done-'+todayKey+'-'+P()+day,{});const kgs=store.get('kg',{});const ex=[];let any=false;
- exList(day).forEach(([slug,reps,isAbs,slug0,ov],i)=>{const id=exId(day,i,slug,slug0);const ds=(done[id]||[]).map(Boolean);const k=kgs[id];const w=k&&k.d===todayKey?(k.sets||[k.v]):[];
-  if(ds.some(Boolean)||w.some(Boolean)){any=true;ex.push({slug,sets:ds.filter(Boolean).length,tot:setsFor(reps,day,isAbs,ov),w:w.map(x=>x||''),u:k?k.u:unit})}});
- if(any){LOG[todayKey]={day,mode:cur.mode,done:true,ex}}else delete LOG[todayKey];store.set('log',LOG);renderLog()}
+function logSession(){const day=cur.day;const kgs=store.get('kg',{});const ex=[];const cnt={};const m0=cur.mode;try{['full','bil'].forEach(md=>{cur.mode=md;const done=store.get('done-'+todayKey+'-'+P()+day,{});cnt[md]=0;exList(day).forEach(([slug,reps,isAbs,slug0,ov],i)=>{const id=exId(day,i,slug,slug0);const ds=(done[id]||[]).map(Boolean);const k=kgs[id];const w=k&&k.d===todayKey?(k.sets||[k.v]):[];if(ds.some(Boolean)||w.some(Boolean)){cnt[md]++;ex.push({slug,sets:ds.filter(Boolean).length,tot:setsFor(reps,day,isAbs,ov),w:w.map(x=>x||''),u:k?k.u:unit})}})})}finally{cur.mode=m0}
+ if(ex.length){LOG[todayKey]={day,mode:cnt.bil>cnt.full?'bil':'full',done:true,ex}}else delete LOG[todayKey];store.set('log',LOG);renderLog()}
 function renderLog(){const L=t();const el=document.getElementById('log');const ks=Object.keys(LOG).filter(k=>LOG[k]&&LOG[k].done).sort().reverse();
  if(!ks.length){el.innerHTML='<p class="how">'+L.logEmpty+'</p>';return}
  el.innerHTML=ks.map(k=>{const G=LOG[k];const d=new Date(k+'T12:00:00');
@@ -549,6 +547,7 @@ document.getElementById('list').addEventListener('click',ev=>{const x=ev.target.
 document.getElementById('list').addEventListener('click',ev=>{const p=ev.target.closest('.cmap .rg');if(!p)return;const card=p.closest('.ex');const k=p.dataset.r;
  const cap=card.querySelector('.cmap .mcap');cap.innerHTML='<b>'+REG[k][lang==='en'?1:0]+'</b>'});
 render();
+try{logSession()}catch(e){}
 try{history.scrollRestoration='manual'}catch(e){}
 function markLast(ev){const c=ev.target.closest('#list .ex');if(!c)return;const i=[...document.querySelectorAll('#list .ex')].indexOf(c);store.set('lastEx',{k:todayKey+'-'+P()+cur.day,i})}
 document.addEventListener('click',markLast,true);document.addEventListener('input',markLast,true);
