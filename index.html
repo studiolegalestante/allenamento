@@ -313,7 +313,7 @@ function render(){const L=t();applyStatic();
  intro.innerHTML='<h2>'+day+' · '+L.dayFull[day]+'</h2><p>'+L.daySub[day]+(day!=='D'?' · '+L.sets4:'')+'</p>'+(day!=='D'?'<p class="leg">★ '+MT[lang].prim+'</p>':'')+(cur.mode==='bil'&&day!=='D'?'<div class="note">'+L.note+'</div>':'');
  const done=store.get('done-'+todayKey+'-'+P()+day,{});
  const kgs=store.get('kg',{});
- const list=document.getElementById('list');list.innerHTML='';
+ const list=document.getElementById('list');if(TM.parentNode!==document.body){TM.classList.remove('incard');TM.style.top='';document.body.appendChild(TM)}list.innerHTML='';
  exList(day).forEach(([slug,reps,isAbs,slug0,ov],i)=>{const alts=SUBS[slug0]||[];
   const E=EX[slug];const [name,how,desc,mus]=E[lang];const kg=E.kg;const q=E.q;const core=isAbs?L.abs:(E.core?L.core:'');
   const id=exId(day,i,slug,slug0);const n=setsFor(reps,day,isAbs,ov);
