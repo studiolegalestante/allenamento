@@ -361,7 +361,7 @@ document.getElementById('list').addEventListener('click',ev=>{
  b.setAttribute('aria-pressed',arr[s]?'true':'false');
  logSession();
  const card=b.closest('.ex');const n=card.querySelectorAll('.set').length;card.classList.toggle('complete',arr.filter(Boolean).length>=n);updProg();
- if(arr[s]){const D=false;const fin=arr.filter(Boolean).length>=n;let nx=null;if(fin){let c=card.nextElementSibling;while(c&&c.classList.contains('complete'))c=c.nextElementSibling;nx=c&&c.dataset.name}startTimer(+card.dataset.rest||(fin?(D?45:90):(D?30:75)),fin?(nx?(lang==='en'?'next: ':'prossimo: ')+nx:(lang==='en'?'workout done':'allenamento finito')):card.dataset.name)}
+ if(arr[s]){const D=false;const fin=arr.filter(Boolean).length>=n;let nx=null;if(fin){const cs=[...document.querySelectorAll('#list .ex')];const k=cs.indexOf(card);const open=cs.filter(c=>!c.classList.contains('complete'));if(!open.length){if(!TM.hidden)document.getElementById('skip').click();return}const c=open.find(c=>cs.indexOf(c)>k)||open[0];nx=c.dataset.name}startTimer(+card.dataset.rest||(fin?(D?45:90):(D?30:75)),fin?(nx?(lang==='en'?'next: ':'prossimo: ')+nx:(lang==='en'?'workout done':'allenamento finito')):card.dataset.name)}
 });
 document.getElementById('list').addEventListener('input',ev=>{const inp=ev.target.closest('input.w');if(!inp)return;
  let v=inp.value.replace(/[^\d.,]/g,'');const m=v.match(/^(\d{0,3})\d*([.,]?)(\d?)/);v=m?m[1]+(m[1]&&m[2]?m[2]+m[3]:''):'';if(v!==inp.value)inp.value=v});
